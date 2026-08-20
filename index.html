@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 18px;
+        }
+        form {
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        select, button {
+            padding: 10px;
+            font-size: 16px;
+        }
+        ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Fruit List</h1>
+    <form id="fruitForm">
+        <label for="fruitInput">Enter a fruit name:</label>
+        <select name="fruitInput" id="fruitInput">
+            <option value="">Select a fruit</option>
+            <option value="Apple">Apple</option>
+            <option value="Banana">Banana</option>
+            <option value="Orange">Orange</option>
+            <option value="Strawberry">Strawberry</option>
+        </select>
+        <button type="submit">Add Fruit</button>
+    </form>
+
+    <h2>Submitted Fruits:</h2>
+    <ul id="fruitList"></ul>
+
+    <script>
+        const fruitForm = document.getElementById('fruitForm');
+        const fruitInput = document.getElementById('fruitInput');
+        const fruitList = document.getElementById('fruitList');
+        const fruits = [];
+
+        fruitForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const fruitName = fruitInput.value.trim();
+            if (fruitName) {
+                fruits.push(fruitName);
+                updateFruitList();
+                fruitInput.value = '';
+            }
+        });
+
+        function updateFruitList() {
+            fruitList.innerHTML = '';
+            fruits.forEach(function(fruit) {
+                const listItem = document.createElement('li');
+                listItem.textContent = fruit;
+                fruitList.appendChild(listItem);
+            });
+        }
+    </script>
+
+</body>
+</html>
